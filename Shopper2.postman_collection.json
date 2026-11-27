@@ -1,0 +1,464 @@
+{
+  "info": {
+    "_postman_id": "028eee11-56e9-4e36-8213-d75181ceca4b",
+    "name": "Shopper2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "48095666",
+    "_collection_link": "https://go.postman.co/collection/48095666-028eee11-56e9-4e36-8213-d75181ceca4b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "ShopperProfile",
+      "item": [
+        {
+          "name": "Shopper Login",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.collectionVariables.set(\"UserEndPoint\",\"/shoppers\")\r",
+                  "pm.collectionVariables.set(\"UserLogin\",\"users/login\")"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let jsonBody=pm.response.json();\r",
+                  "let userId=jsonBody.data.userId\r",
+                  "let jwtToken=jsonBody.data.jwtToken\r",
+                  "pm.collectionVariables.set(\"userId2\", userId);\r",
+                  "pm.collectionVariables.set(\"Token2\", jwtToken);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"{{Shopperemail2}}\",\r\n  \"password\": \"Nawaz@0011\",\r\n  \"role\": \"{{ShopperRole2}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl2}}/users/login",
+              "host": [
+                "{{baseUrl2}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a Shopper Account",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.collectionVariables.set(\"baseUrl2\",\"https://www.shoppersstack.com/shopping\")\r",
+                  "let num =Math.floor(Math.random()*10000);\r",
+                  "let RandomEmail1=\"mdnawaz\"+num+\"@gmail.com\";\r",
+                  "pm.collectionVariables.set(\"randomShopperemail2\",RandomEmail1);\r",
+                  "console.log(RandomEmail1);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let jsonBody=pm.response.json();\r",
+                  "let email=jsonBody.data.email\r",
+                  "let role=jsonBody.data.role\r",
+                  "pm.collectionVariables.set(\"Shopperemail2\",email)\r",
+                  "pm.collectionVariables.set(\"ShopperRole2\",role)"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"city\": \"Kolkata\",\r\n  \"country\": \"India\",\r\n  \"email\": \"{{randomShopperemail2}}\",\r\n  \"firstName\": \"Md\",\r\n  \"lastName\": \"Nawaz\",\r\n  \"gender\": \"MALE\",\r\n  \"password\": \"Nawaz@0011\",\r\n  \"phone\": \"9876543211\",\r\n  \"state\": \"West Bengal\",\r\n  \"userName\": \"mdnawaz11\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://www.shoppersstack.com/shopping/shoppers",
+              "protocol": "https",
+              "host": [
+                "www",
+                "shoppersstack",
+                "com"
+              ],
+              "path": [
+                "shopping",
+                "shoppers"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ProductViewActioon",
+      "item": [
+        {
+          "name": "Return All Default Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let jsonBody=pm.response.json();\r",
+                  "let ProductId1=jsonBody.data[1].productId;\r",
+                  "pm.collectionVariables.set(\"ProductId1\",ProductId1)"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token2}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl2}}/products/alpha?zoneId=ALPHA",
+              "host": [
+                "{{baseUrl2}}"
+              ],
+              "path": [
+                "products",
+                "alpha"
+              ],
+              "query": [
+                {
+                  "key": "zoneId",
+                  "value": "ALPHA"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ShopperCart",
+      "item": [
+        {
+          "name": "Add a Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.collectionVariables.set(\"ShopperCartEndPoint\",\"/shoppers/{{userId2}}/carts\")"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token2}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"productId\": {{ProductId1}},\r\n  \"quantity\": 100\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl2}}/shoppers/{{userId2}}/carts",
+              "host": [
+                "{{baseUrl2}}"
+              ],
+              "path": [
+                "shoppers",
+                "{{userId2}}",
+                "carts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Product From Cart",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let jsonBody=pm.response.json();\r",
+                  "let ItemId1=jsonBody.data[0].itemId;\r",
+                  "pm.collectionVariables.set(\"ItemId1\", ItemId1);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token2}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl2}}{{ShopperCartEndPoint}}",
+              "host": [
+                "{{baseUrl2}}{{ShopperCartEndPoint}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update the Product",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token2}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"productId\": {{ProductId1}},\r\n  \"quantity\": 50\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl2}}{{ShopperCartEndPoint}}/{{ItemId1}}",
+              "host": [
+                "{{baseUrl2}}{{ShopperCartEndPoint}}"
+              ],
+              "path": [
+                "{{ItemId1}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl2",
+      "value": ""
+    },
+    {
+      "key": "Shopperemail2",
+      "value": ""
+    },
+    {
+      "key": "ShopperRole2",
+      "value": ""
+    },
+    {
+      "key": "UserEndPoint",
+      "value": ""
+    },
+    {
+      "key": "UserLogin",
+      "value": ""
+    },
+    {
+      "key": "ProductId1",
+      "value": ""
+    },
+    {
+      "key": "ShopperCartEndPoint",
+      "value": ""
+    },
+    {
+      "key": "ItemId1",
+      "value": ""
+    },
+    {
+      "key": "userId2",
+      "value": ""
+    },
+    {
+      "key": "Token2",
+      "secret": true,
+      "source": {
+        "provider": "postman",
+        "postman": {
+          "type": "cloud",
+          "secretId": "e4f3bcaf-3a21-4698-af85-f53140f68d92",
+          "vaultId": "8d1d4cca-6e89-4371-a0ef-ae199b4c814d"
+        }
+      }
+    },
+    {
+      "key": "randomShopperemail2",
+      "value": ""
+    },
+    {
+      "key": "Admin1",
+      "value": ""
+    },
+    {
+      "key": "randomAdminEmail1",
+      "value": ""
+    }
+  ]
+}
